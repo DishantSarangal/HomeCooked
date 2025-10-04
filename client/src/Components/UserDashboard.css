@@ -1,0 +1,165 @@
+/* --- Google Font Import --- */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+.dashboard-container {
+  background: radial-gradient(circle at top, #4a4a5a 0%, #1a1a1a 90%);
+  min-height: 100vh;
+  padding: 24px;
+  color: #f5f5f5;
+  font-family: 'Poppins', sans-serif;
+  box-sizing: border-box;
+}
+
+.summary-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: stretch;
+  gap: 24px;
+  background: rgba(42, 42, 58, 0.7);
+  padding: 24px;
+  border-radius: 16px;
+  margin-bottom: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.user-info .user-icon {
+  font-size: 48px;
+  color: #e73c7e;
+}
+
+.user-info h1 {
+  margin: 0 0 4px 0;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.user-info p {
+  margin: 0;
+  font-size: 14px;
+  color: #b0b0b0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.user-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.stat-box {
+  background: #1a1a1a;
+  padding: 12px 20px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 220px;
+}
+
+.stat-box .stat-icon {
+  font-size: 28px;
+  color: #ee4758;
+}
+
+.stat-box span {
+  font-size: 12px;
+  color: #b0b0b0;
+}
+
+.stat-box h2 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.table-container {
+  background: rgba(42, 42, 58, 0.7);
+  padding: 24px;
+  border-radius: 16px;
+  margin-bottom: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.table-container h2 {
+  margin: 0 0 16px 0;
+  font-weight: 600;
+}
+
+.table-wrapper {
+  overflow-x: auto; 
+}
+
+.table-wrapper table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table-wrapper th, .table-wrapper td {
+  padding: 12px 16px;
+  text-align: left;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.table-wrapper thead {
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.table-wrapper th {
+  font-weight: 600;
+  font-size: 14px;
+  color: #c0c0c0;
+}
+
+.table-wrapper tbody tr:hover {
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+.status {
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  background-color: #333;
+}
+
+.status-preparing {
+  background-color: rgba(255, 193, 7, 0.2);
+  color: #ffc107; /* Yellow */
+}
+
+.status-out-for-delivery {
+  background-color: rgba(3, 169, 244, 0.2);
+  color: #03a9f4; /* Blue */
+}
+
+.status-delivered {
+  background-color: rgba(76, 175, 80, 0.2);
+  color: #4caf50; /* Green */
+}
+
+.status-cancelled {
+  background-color: rgba(244, 67, 54, 0.2);
+  color: #f44336; /* Red */
+}
+
+.dashboard-message {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  font-size: 24px;
+  font-weight: 600;
+  color: #f5f5f5;
+  background: radial-gradient(circle at top, #4a4a5a 0%, #1a1a1a 90%);
+}
+
+.dashboard-message.error {
+  color: #f44336; /* Red for errors */
+}

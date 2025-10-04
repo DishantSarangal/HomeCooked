@@ -1,0 +1,397 @@
+/* --- Google Font Import --- */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Montserrat:wght@400;700&display=swap');
+
+body {
+    margin: 0;
+    margin-left: 70px;
+    background-color: #1a1d21;
+    color: #f5f5f5;
+    font-family: 'Montserrat', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow: hidden; /* Prevent body scroll */
+}
+
+* {
+    box-sizing: border-box;
+}
+
+/* --- Main Layout --- */
+.chef-dashboard-layout {
+    display: grid;
+    grid-template-columns: 300px 1fr; /* Fixed sidebar, flexible content */
+    height: 100vh;
+}
+
+/* --- Vertical Navigation Sidebar --- */
+.chef-main-nav {
+    background-color: #1a1d21;
+    border-right: 1px solid #3f434a;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    z-index: 100; /* Ensure nav is on top */
+}
+
+.sidebar-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    margin: 0 0 24px 0;
+    color: #ffffff;
+    text-align: center;
+}
+
+.chef-nav-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    overflow-y: auto;
+}
+
+.chef-nav-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 12px;
+    border-radius: 12px;
+    cursor: pointer;
+    background: none;
+    border: 1px solid transparent;
+    text-align: left;
+    color: #f5f5f5;
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.chef-nav-item:hover {
+    background-color: #272a30;
+}
+
+.chef-nav-item.active {
+    background-color: #212429;
+    border-color: #e73c7e;
+    box-shadow: 0 0 15px rgba(231, 60, 126, 0.2);
+}
+
+.nav-chef-avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.nav-chef-name {
+    margin: 0 0 4px 0;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.nav-chef-title {
+    margin: 0;
+    font-size: 12px;
+    color: #b0b0b0;
+    white-space: normal;
+}
+
+/* --- Scrollable Main Content --- */
+.chef-scroll-content {
+    height: 100vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    perspective: 1px;
+    transform-style: preserve-3d;
+}
+
+/* --- Parallax Hero Section --- */
+.chef-hero-section {
+    height: 100vh;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: #ffffff;
+    transform-style: preserve-3d;
+}
+
+.chef-hero-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-size: cover;
+    background-position: center;
+    background-image: var(--hero-bg);
+    transform: translateZ(-1px) scale(2);
+    z-index: -1;
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: rgba(0, 0, 0, 0.5);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+}
+
+.hero-chef-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(48px, 8vw, 90px);
+    font-weight: 700;
+    margin: 0;
+    text-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+}
+
+.hero-chef-title {
+    font-size: clamp(16px, 3vw, 22px);
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-top: 10px;
+}
+
+/* --- Star Rating Styles --- */
+.star-rating {
+    display: flex;
+    justify-content: center;
+    gap: 4px;
+    margin-top: 20px;
+}
+
+.star-icon {
+    width: 24px;
+    height: 24px;
+}
+
+.star-icon.filled {
+    color: #fbbf24;
+    fill: #fbbf24;
+}
+
+.star-icon.empty {
+    color: #fbbf24;
+}
+
+.star-wrapper {
+    position: relative;
+    display: inline-block;
+}
+
+.star-wrapper .star-icon.empty {
+    display: block;
+}
+
+.star-wrapper .star-icon.half-filled {
+    position: absolute;
+    top: 0;
+    left: 0;
+    color: #fbbf24;
+    fill: #fbbf24;
+    clip-path: inset(0 50% 0 0);
+}
+
+/* --- Details Wrapper --- */
+.chef-details-wrapper {
+    background-color: #1a1d21;
+    position: relative;
+    z-index: 5;
+    padding: 100px 40px;
+}
+
+.section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    text-align: center;
+    margin-bottom: 50px;
+    position: relative;
+    padding-bottom: 15px;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 3px;
+    background: linear-gradient(to right, #e73c7e, #ee4758);
+}
+
+/* --- Bio Section --- */
+.chef-bio-section {
+    max-width: 800px;
+    margin: 0 auto 100px auto;
+    text-align: center;
+}
+
+.chef-quote {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    font-style: italic;
+    line-height: 1.5;
+    margin: 0 auto 30px auto;
+    max-width: 600px;
+    color: #f5f5f5;
+}
+
+.chef-bio {
+    font-size: 16px;
+    line-height: 1.8;
+    color: #b0b0b0;
+}
+
+/* --- UNIFORM Dishes Grid --- */
+.dishes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 25px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.dish-card-item {
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    aspect-ratio: 4 / 5; /* Ensures all cards have the same shape */
+}
+
+.dish-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.dish-card-item:hover .dish-image {
+    transform: scale(1.05);
+}
+
+.dish-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 40px 20px 20px;
+    background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+}
+
+.dish-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    color: #ffffff;
+    margin: 0;
+    transform: translateY(20px);
+    opacity: 0;
+    transition: all 0.4s ease;
+}
+
+.dish-card-item:hover .dish-name {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+/* --- Scroll Animation --- */
+.animate-on-scroll {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.animate-on-scroll.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* --- Custom Scrollbars --- */
+.chef-nav-list::-webkit-scrollbar,
+.chef-scroll-content::-webkit-scrollbar {
+    width: 8px;
+}
+.chef-nav-list::-webkit-scrollbar-track,
+.chef-scroll-content::-webkit-scrollbar-track {
+    background: transparent;
+}
+.chef-nav-list::-webkit-scrollbar-thumb,
+.chef-scroll-content::-webkit-scrollbar-thumb {
+    background: #3f434a;
+    border-radius: 10px;
+}
+
+/* --- MOBILE RESPONSIVENESS --- */
+@media (max-width: 900px) {
+    .chef-dashboard-layout {
+        grid-template-columns: 1fr; /* Single column layout */
+    }
+
+    .chef-main-nav {
+        grid-row: 1; /* Navbar comes first */
+        flex-direction: row;
+        align-items: center;
+        padding: 12px;
+        border-right: none;
+        border-bottom: 1px solid #3f434a;
+    }
+
+    .sidebar-title {
+        display: none; /* Hide title on mobile */
+    }
+
+    .chef-nav-list {
+        flex-direction: row;
+        overflow-x: auto;
+        overflow-y: hidden;
+        gap: 12px;
+    }
+
+    .chef-nav-item {
+        flex-direction: column;
+        padding: 8px;
+        gap: 8px;
+    }
+
+    .nav-chef-avatar {
+        width: 40px;
+        height: 40px;
+    }
+
+    .nav-chef-info {
+        display: none; /* Hide text info on mobile for a cleaner look */
+    }
+
+    .chef-scroll-content {
+        grid-row: 2; /* Content comes second */
+        height: calc(100vh - 89px); /* Adjust height for the navbar */
+    }
+
+    .chef-hero-section {
+        height: 60vh; /* Shorter hero on mobile */
+    }
+
+    .hero-chef-name {
+        font-size: clamp(36px, 10vw, 60px);
+    }
+
+    .hero-chef-title {
+        font-size: clamp(14px, 4vw, 18px);
+    }
+
+    .chef-details-wrapper {
+        padding: 60px 20px;
+    }
+
+    .dishes-grid {
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    }
+}

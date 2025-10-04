@@ -1,0 +1,356 @@
+/* --- Google Font Import --- */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Montserrat:wght@400;700&display=swap');
+
+.chef-admin-dashboard-revamped {
+    display: grid;
+    grid-template-columns: 300px 1fr 350px; /* Three-column layout */
+    gap: 24px;
+    background: radial-gradient(circle at top, #212429 0%, #1a1d21 100%);
+    color: #f5f5f5;
+    font-family: 'Montserrat', sans-serif;
+    padding: 24px;
+    height: 100vh; /* Set height to fill viewport */
+    overflow: hidden; /* Prevent body scroll */
+}
+
+/* --- General Widget Styles --- */
+.widget-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    margin: 0 0 20px 0;
+}
+
+/* --- Column Layout & Scrolling --- */
+.left-column, .center-column, .right-column {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    height: calc(100vh - 48px); /* Full height minus padding */
+    overflow-y: auto; /* Enable independent scrolling */
+}
+
+/* --- Left Column --- */
+.chef-profile-widget, .stats-widget, .order-queue-widget, .dishes-widget {
+    background-color: #212429;
+    padding: 24px;
+    border-radius: 16px;
+    border: 1px solid #3f434a;
+    box-shadow: 0 4px 25px rgba(0, 0, 0, 0.2);
+    flex-shrink: 0; /* Prevent widgets from shrinking */
+}
+
+.chef-profile-widget {
+    text-align: center;
+}
+
+.chef-avatar-large {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid #3f434a;
+    margin-bottom: 16px;
+}
+
+.chef-name-large {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    margin: 0 0 4px 0;
+}
+
+.chef-title-large {
+    font-size: 14px;
+    color: #b0b0b0;
+    margin: 0 0 16px 0;
+}
+
+.edit-profile-btn {
+    width: 100%;
+    padding: 10px;
+    background-color: #272a30;
+    color: #f5f5f5;
+    border: 1px solid #3f434a;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.edit-profile-btn:hover {
+    background-color: #3f434a;
+}
+
+.stats-widget {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.stat-card-revamped {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    background-color: #272a30;
+    padding: 16px;
+    border-radius: 12px;
+}
+
+.stat-title-revamped {
+    font-size: 14px;
+    color: #b0b0b0;
+    margin: 0 0 8px 0;
+}
+
+.stat-value-revamped {
+    font-size: 24px;
+    font-weight: 700;
+    margin: 0;
+}
+
+/* --- Center Column --- */
+.widget-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.add-dish-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    background: linear-gradient(to right, #e73c7e, #ee4758);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.add-dish-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(231, 60, 126, 0.4);
+}
+
+.dish-list-admin {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.dish-item-admin {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background-color: #272a30;
+    padding: 12px;
+    border-radius: 12px;
+}
+
+.dish-image-admin {
+    width: 50px;
+    height: 50px;
+    border-radius: 8px;
+    object-fit: cover;
+}
+
+.dish-info-admin {
+    flex-grow: 1;
+}
+
+.dish-name-admin {
+    font-weight: 700;
+    margin: 0 0 4px 0;
+}
+
+.dish-price-admin {
+    font-size: 14px;
+    color: #b0b0b0;
+    margin: 0;
+}
+
+.dish-actions-admin {
+    display: flex;
+    gap: 8px;
+}
+
+.dish-action-btn {
+    background-color: #3f434a;
+    border: none;
+    color: #b0b0b0;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.dish-action-btn:hover {
+    background-color: #52565e;
+    color: #ffffff;
+}
+
+.dish-action-btn.delete:hover {
+    background-color: #e73c7e;
+    color: #ffffff;
+}
+
+/* --- Right Column --- */
+.order-queue-widget {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.order-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.order-list.delivered .order-item-info {
+    opacity: 0.5;
+}
+
+.order-list-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: #b0b0b0;
+    margin: 0 0 8px 0;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #3f434a;
+}
+
+.order-list-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #272a30;
+    padding: 12px;
+    border-radius: 8px;
+}
+
+.order-item-id {
+    font-weight: 700;
+    margin: 0 0 4px 0;
+}
+
+.order-item-customer {
+    font-size: 12px;
+    color: #b0b0b0;
+    margin: 0;
+}
+
+.mark-delivered-btn {
+    background: none;
+    border: 1px solid #34d399;
+    color: #34d399;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.mark-delivered-btn:hover {
+    background-color: #34d399;
+    color: #1a1d21;
+}
+
+.delivered-icon {
+    color: #34d399;
+}
+
+
+/* --- Modal Styles --- */
+.modal-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+.modal-content {
+    background-color: #212429;
+    padding: 24px;
+    border-radius: 16px;
+    width: 90%;
+    max-width: 400px;
+    position: relative;
+    border: 1px solid #3f434a;
+}
+.modal-close-btn {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    background: none;
+    border: none;
+    color: #b0b0b0;
+    cursor: pointer;
+}
+.modal-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    margin: 0 0 24px 0;
+    text-align: center;
+}
+.modal-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+.modal-form input, .modal-form textarea {
+    width: 100%;
+    padding: 12px;
+    background-color: #272a30;
+    border: 1px solid #3f434a;
+    border-radius: 8px;
+    color: #f5f5f5;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+}
+.modal-form textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+.modal-submit-btn {
+    padding: 12px 20px;
+    background: linear-gradient(to right, #e73c7e, #ee4758);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+/* --- Custom Scrollbars for Columns --- */
+.left-column::-webkit-scrollbar,
+.center-column::-webkit-scrollbar,
+.right-column::-webkit-scrollbar {
+    width: 8px;
+}
+.left-column::-webkit-scrollbar-track,
+.center-column::-webkit-scrollbar-track,
+.right-column::-webkit-scrollbar-track {
+    background: transparent;
+}
+.left-column::-webkit-scrollbar-thumb,
+.center-column::-webkit-scrollbar-thumb,
+.right-column::-webkit-scrollbar-thumb {
+    background: #3f434a;
+    border-radius: 10px;
+}
